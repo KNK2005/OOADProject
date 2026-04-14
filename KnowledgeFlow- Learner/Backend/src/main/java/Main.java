@@ -3,6 +3,7 @@ import config.FirebaseConfig;
 import controller.UserController;
 import controller.CourseController;
 import controller.LearnerController;
+import controller.DashboardController;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,6 +15,7 @@ public class Main {
             UserController userController = new UserController();
             CourseController courseController = new CourseController();
             LearnerController learnerController = new LearnerController();
+            DashboardController dashboardController = new DashboardController();
             
             // Initialize Javalin
             Javalin app = Javalin.create(config -> {
@@ -47,6 +49,7 @@ public class Main {
             app.post("/api/courses/{id}/enroll", learnerController::enrollInCourse);
             app.post("/api/users/{username}/courses/{courseId}/progress", learnerController::updateCourseProgress);
             app.get("/api/users/{username}/courses/{courseId}/progress", learnerController::getCourseProgress);
+            app.get("/api/users/{username}/dashboard", dashboardController::getDashboardStats);
             
             System.out.println("Server started on port 7001");
             

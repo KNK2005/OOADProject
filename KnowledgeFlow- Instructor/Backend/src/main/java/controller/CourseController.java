@@ -268,20 +268,27 @@ public class CourseController {
         try {
             // Get username from query parameters
             String username = ctx.queryParam("username");
+            String search = ctx.queryParam("search");
             
             if (username == null || username.isEmpty()) {
-                ctx.status(400).json(Map.of("error", "Username parameter is required"));
+                ctx.status(400).json(errorResponse("Username parameter is required"));
                 return;
             }
             
-            Map<String, Course> courses = courseService.getCoursesByUser(username);
+            Map<String, Course> courses = courseService.searchCoursesByUser(username, search);
             
             // Transform to JSON-friendly structure if needed
             ctx.json(courses);
             
         } catch (Exception e) {
             e.printStackTrace();
-            ctx.status(500).json(Map.of("error", "Failed to retrieve courses: " + e.getMessage()));
+            ctx.status(500).json(errorResponse("Failed to retrieve courses: " + e.getMessage()));
         }
+    }
+
+    private Map<String, String> errorResponse(String message) {
+        Map<String, String> response = new HashMap<>();
+        response.put("error", message);
+        return response;
     }
 }

@@ -125,4 +125,28 @@ public class UserService {
     public void addCourseToUser(String username, String courseId) throws Exception {
         userRef.child(username).child("courses").push().setValueAsync(courseId).get();
     }
+
+    public boolean userExists(String username) throws Exception {
+        final boolean[] exists = {false};
+        final CountDownLatch latch = new CountDownLatch(1);
+
+        userRef.child(username).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                exists[0] = snapshot.exists();
+                latch.countDown();
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                latch.countDown();
+            }
+        });
+
+        boolean completed = latch.await(6, TimeUnit.SECONDS);
+        if (!completed) {
+            throw new Exception("Timed out while contacting Firebase Realtime Database.");
+        }
+        return exists[0];
+    }
 }

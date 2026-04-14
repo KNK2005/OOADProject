@@ -25,11 +25,12 @@ export default function useCourses(username) {
     }
   }, [username]);
 
-  const fetchAllCourses = useCallback(async () => {
+  const fetchAllCourses = useCallback(async (searchQuery = '') => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch(`http://localhost:7001/api/courses`);
+      const searchParam = searchQuery ? `?search=${encodeURIComponent(searchQuery)}` : '';
+      const response = await fetch(`http://localhost:7001/api/courses${searchParam}`);
       if (!response.ok) throw new Error(`Failed to fetch courses (${response.status})`);
       const data = await response.json();
       

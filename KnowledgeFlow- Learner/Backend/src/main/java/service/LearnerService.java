@@ -220,6 +220,10 @@ public class LearnerService {
         // Update the progress
         learnerRef.child(username).child("courseProgress").child(courseId)
             .updateChildrenAsync(updates).get();
+
+        // Keep legacy simple progress value in sync for endpoints that still read learners/{username}/progress/{courseId}.
+        learnerRef.child(username).child("progress").child(courseId)
+            .setValueAsync(progress.getOverallProgress()).get();
     }
     
     public CourseProgress getCourseProgress(String username, String courseId) throws Exception {

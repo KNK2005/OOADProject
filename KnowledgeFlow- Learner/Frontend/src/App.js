@@ -4,7 +4,7 @@ import WelcomePage from './WelcomePage';
 import LoginPage from './LoginPage';
 import SignupPage from './SignupPage';
 import DashboardPage from './Dashboard';
-import CreateCoursePage from './CreateCourse';
+import MyLearningPage from './MyLearning';
 import ViewCoursePage from './ViewCourse';
 
 const App = () => {
@@ -15,7 +15,7 @@ const App = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/create-course" element={<CreateCoursePage />} />
+        <Route path="/learning" element={<MyLearningPage />} />
         <Route path="/course/:id" element={<ViewCoursePage />} />
         {/* Add more routes as needed */}
       </Routes>

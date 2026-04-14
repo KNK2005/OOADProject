@@ -2,6 +2,7 @@ import io.javalin.Javalin;
 import service.FirebaseService;
 import controller.UserController;
 import controller.CourseController;
+import controller.DashboardController;
 
 public class Main {
     public static void main(String[] args) {
@@ -12,6 +13,7 @@ public class Main {
             // Create controllers
             UserController userController = new UserController();
             CourseController courseController = new CourseController();
+            DashboardController dashboardController = new DashboardController();
             
             // Initialize Javalin
             Javalin app = Javalin.create(config -> {
@@ -19,6 +21,8 @@ public class Main {
                     cors.add(corsConfig -> {
                         corsConfig.allowHost("http://localhost:3000");
                         corsConfig.allowHost("http://127.0.0.1:3000");
+                        corsConfig.allowHost("http://localhost:3001");
+                        corsConfig.allowHost("http://127.0.0.1:3001");
                         corsConfig.allowCredentials = true;
                         corsConfig.exposeHeader("*");
                         corsConfig.maxAge = 3600;
@@ -34,6 +38,7 @@ public class Main {
             app.put("/courses/{id}", courseController::updateCourse);
             app.get("/courses", courseController::getCourses);
             app.get("/courses/{id}", courseController::getCourseById);
+            app.get("/instructors/{username}/dashboard", dashboardController::getInstructorDashboardStats);
             
             System.out.println("Server started on port 7000");
             

@@ -286,4 +286,25 @@ public class CourseService {
         latch.await();
         return userCourses;
     }
+
+    public Map<String, Course> searchCoursesByUser(String username, String searchQuery) throws Exception {
+        Map<String, Course> userCourses = getCoursesByUser(username);
+        if (searchQuery == null || searchQuery.isEmpty()) {
+            return userCourses;
+        }
+
+        String normalizedQuery = searchQuery.toLowerCase();
+        Map<String, Course> filteredCourses = new HashMap<>();
+        for (Map.Entry<String, Course> entry : userCourses.entrySet()) {
+            Course course = entry.getValue();
+            String title = course.getTitle() == null ? "" : course.getTitle().toLowerCase();
+            String description = course.getDescription() == null ? "" : course.getDescription().toLowerCase();
+            String category = course.getCategory() == null ? "" : course.getCategory().toLowerCase();
+
+            if (title.contains(normalizedQuery) || description.contains(normalizedQuery) || category.contains(normalizedQuery)) {
+                filteredCourses.put(entry.getKey(), course);
+            }
+        }
+        return filteredCourses;
+    }
 }
