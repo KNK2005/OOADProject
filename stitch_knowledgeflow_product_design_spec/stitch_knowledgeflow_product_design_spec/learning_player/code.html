@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#f97386",
+                        "secondary-fixed": "#96f4dc",
+                        "tertiary-dim": "#5c4596",
+                        "surface": "#f8f9fd",
+                        "outline": "#757b82",
+                        "surface-bright": "#f8f9fd",
+                        "surface-container-low": "#f1f4f9",
+                        "on-primary-container": "#000a55",
+                        "inverse-primary": "#7c8cff",
+                        "error": "#a8364b",
+                        "on-error-container": "#6e0523",
+                        "secondary": "#006c5b",
+                        "surface-container-highest": "#dde3eb",
+                        "tertiary": "#6851a3",
+                        "primary": "#4353c3",
+                        "primary-fixed": "#7c8cff",
+                        "surface-container-high": "#e4e8ef",
+                        "on-secondary": "#e3fff5",
+                        "on-primary-fixed-variant": "#001071",
+                        "secondary-dim": "#005e4f",
+                        "on-primary": "#faf8ff",
+                        "on-secondary-fixed": "#00483c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#006857",
+                        "surface-dim": "#d5dae2",
+                        "on-background": "#2d3339",
+                        "tertiary-fixed-dim": "#b098f0",
+                        "outline-variant": "#adb2ba",
+                        "inverse-surface": "#0c0e11",
+                        "on-error": "#fff7f7",
+                        "on-primary-fixed": "#000000",
+                        "on-tertiary-fixed-variant": "#432b7c",
+                        "surface-tint": "#4353c3",
+                        "background": "#f8f9fd",
+                        "on-secondary-container": "#005d4e",
+                        "on-surface-variant": "#5a6066",
+                        "on-tertiary-fixed": "#22005b",
+                        "primary-dim": "#3647b7",
+                        "secondary-container": "#96f4dc",
+                        "on-surface": "#2d3339",
+                        "error-dim": "#6b0221",
+                        "primary-container": "#7c8cff",
+                        "on-tertiary": "#fdf7ff",
+                        "on-tertiary-container": "#3a2273",
+                        "tertiary-fixed": "#bea5fe",
+                        "inverse-on-surface": "#9b9da1",
+                        "tertiary-fixed": "#bea5fe",
+                        "surface-container": "#eaeef4",
+                        "primary-fixed-dim": "#6f7ff1",
+                        "secondary-fixed-dim": "#88e5ce",
+                        "surface-variant": "#dde3eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="h-[72px] w-full sticky top-0 z-50 bg-[#f8f9fd] dark:bg-slate-950 flex items-center justify-between px-8 w-full no-border">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#4353c3] text-3xl" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-xl font-bold text-[#2d3339] dark:text-white">KnowledgeFlow</span>
+</div>
+<!-- Breadcrumb Navigation -->
+<nav class="hidden md:flex items-center gap-3 text-sm text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-sm">home</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span>Graphic Design Mastery</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-[#4353c3] font-semibold">Introduction to Typography</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<div class="p-2 hover:bg-[#f1f4f9] dark:hover:bg-slate-900 transition-colors cursor-pointer rounded-full group">
+<span class="material-symbols-outlined text-[#2d3339] dark:text-slate-400 group-active:scale-95 transition-transform">notifications</span>
+</div>
+<div class="p-2 hover:bg-[#f1f4f9] dark:hover:bg-slate-900 transition-colors cursor-pointer rounded-full group">
+<span class="material-symbols-outlined text-[#2d3339] dark:text-slate-400 group-active:scale-95 transition-transform">help</span>
+</div>
+<div class="p-2 hover:bg-[#f1f4f9] dark:hover:bg-slate-900 transition-colors cursor-pointer rounded-full group">
+<span class="material-symbols-outlined text-[#2d3339] dark:text-slate-400 group-active:scale-95 transition-transform">account_circle</span>
+</div>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-fixed text-white px-5 py-2.5 rounded-xl font-semibold text-sm active:scale-95 transition-transform shadow-lg shadow-primary/20">
+                Quick Add
+            </button>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<!-- Left: Large video/content pane -->
+<div class="flex-1 overflow-y-auto no-scrollbar bg-surface p-6 md:p-8 space-y-8">
+<!-- Content Canvas (Video Player) -->
+<div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-surface-container-highest shadow-2xl group">
+<img class="w-full h-full object-cover" data-alt="Cinematic close-up of vintage metal letterpress blocks being arranged by hand with soft morning light and shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEc6pNcFjeJg0UgMPUS8aVAkcWpJEntydrw8NyiryGJVxqt3nGvSsalpItjVHMx-FdtPHLcY0HZ1fKYYg3TSrIm4gPOTq-V0ox4p6LmcD8vxMpKrQZq6GS2poPIzzD_51jQav4vnSSJCziSvvxOzEOAkL1_surHTkFiENozEJwxgKlY-xVLyhMGPiyeCXYgkKRtl_FBbgAl6VroXqskXHZq1cZI93_NccG9qKSBDnRYzE-R-lVLiCRy42ncVShA6zMC-mAi-pydPg"/>
+<!-- Play Overlay (Visual only) -->
+<div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+<div class="w-20 h-20 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="absolute bottom-0 left-0 right-0 h-1.5 bg-white/20">
+<div class="h-full bg-primary w-[35%] relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg scale-0 group-hover:scale-100 transition-transform"></div>
+</div>
+</div>
+</div>
+<!-- Content Header & Quick Controls -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-3xl font-bold text-on-surface tracking-tight">Introduction to Typography</h1>
+<p class="text-on-surface-variant mt-1">Module 1 • Lesson 1 • 12:45 total duration</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">subtitles</span>
+<span>Transcript</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low text-on-surface font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">bookmark</span>
+<span>Bookmark</span>
+</button>
+</div>
+</div>
+<!-- Tabs/Bento Grid for Bottom Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Notes Editor -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Personal Lesson Notes</h3>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer text-xl">format_bold</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer text-xl">format_italic</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer text-xl">list</span>
+</div>
+</div>
+<textarea class="w-full min-h-[160px] bg-surface-container-low/50 border-none rounded-xl p-4 text-on-surface focus:ring-2 focus:ring-primary-container/40 placeholder:text-outline-variant" placeholder="Capture your thoughts here..."></textarea>
+<div class="mt-4 flex justify-end">
+<button class="text-primary font-semibold text-sm hover:underline">Auto-saved at 2:45 PM</button>
+</div>
+</div>
+<!-- Resources Download List -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/10">
+<h3 class="text-lg font-bold mb-4">Resources</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold truncate">Typography_Basics.pdf</p>
+<p class="text-xs text-on-surface-variant">2.4 MB</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">download</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">folder_zip</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-semibold truncate">Exercise_Files.zip</p>
+<p class="text-xs text-on-surface-variant">45 MB</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">download</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Lesson navigator accordion -->
+<aside class="hidden lg:flex w-[380px] bg-surface-container-low flex-col border-l border-outline-variant/5">
+<div class="p-6">
+<h2 class="text-xl font-bold tracking-tight">Course Curriculum</h2>
+<div class="mt-4 bg-surface-container-lowest rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="text-xs font-bold text-outline-variant uppercase tracking-wider">Course Progress</p>
+<p class="text-sm font-semibold">12 of 48 lessons completed</p>
+</div>
+<div class="relative w-12 h-12">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-[#7FDCC5]" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="94.2" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">25%</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 pb-6 space-y-4 no-scrollbar">
+<!-- Accordion Section 1 (Active) -->
+<div class="space-y-2">
+<div class="flex items-center justify-between px-2 py-3 cursor-pointer">
+<h4 class="font-bold text-sm text-primary">MODULE 1: THE FOUNDATIONS</h4>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-primary-container text-on-primary-container font-medium border-l-[3px] border-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="text-sm flex-1">Introduction to Typography</span>
+<span class="text-[10px] opacity-70">12:45</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">check_circle</span>
+<span class="text-sm flex-1 text-on-surface-variant">The History of Type</span>
+<span class="text-[10px] text-outline-variant">08:20</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">play_circle</span>
+<span class="text-sm flex-1 text-on-surface-variant">Anatomy of a Letter</span>
+<span class="text-[10px] text-outline-variant">15:10</span>
+</div>
+</div>
+</div>
+<!-- Accordion Section 2 -->
+<div class="space-y-2 opacity-60">
+<div class="flex items-center justify-between px-2 py-3 cursor-pointer">
+<h4 class="font-bold text-sm text-on-surface">MODULE 2: HIERARCHY</h4>
+<span class="material-symbols-outlined">expand_less</span>
+</div>
+<div class="hidden">
+<!-- Collapsed Content -->
+</div>
+</div>
+<!-- Accordion Section 3 -->
+<div class="space-y-2 opacity-60">
+<div class="flex items-center justify-between px-2 py-3 cursor-pointer">
+<h4 class="font-bold text-sm text-on-surface">MODULE 3: COLOR &amp; CONTRAST</h4>
+<span class="material-symbols-outlined">expand_less</span>
+</div>
+</div>
+<!-- Accordion Section 4 -->
+<div class="space-y-2 opacity-60">
+<div class="flex items-center justify-between px-2 py-3 cursor-pointer">
+<h4 class="font-bold text-sm text-on-surface">FINAL ASSESSMENT</h4>
+<span class="material-symbols-outlined">lock</span>
+</div>
+</div>
+</div>
+<!-- Footer of Aside -->
+<div class="p-6 bg-surface-container-high/50">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-surface-container-lowest text-primary border border-primary/20 rounded-xl font-bold text-sm hover:bg-primary hover:text-white transition-all">
+<span>Next Lesson</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</aside>
+</main>
+<!-- Floating AI Tutor -->
+<div class="fixed bottom-8 right-8 z-[100]">
+<button class="flex items-center gap-3 pl-4 pr-6 py-3.5 bg-surface-container-lowest border border-primary/10 shadow-2xl rounded-full group hover:scale-105 transition-all">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#BFA6FF] to-[#7c8cff] flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<span class="font-bold text-on-surface tracking-tight">Ask AI Tutor</span>
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-[#7FDCC5] rounded-full border-2 border-white"></div>
+</button>
+</div>
+</body></html>

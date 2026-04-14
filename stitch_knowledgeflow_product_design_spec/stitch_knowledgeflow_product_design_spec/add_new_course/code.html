@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KnowledgeFlow - Create Course</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#6e0523",
+                        "on-tertiary-container": "#3a2273",
+                        "on-tertiary-fixed": "#22005b",
+                        "on-secondary": "#e3fff5",
+                        "secondary-container": "#96f4dc",
+                        "primary-dim": "#3647b7",
+                        "secondary-dim": "#005e4f",
+                        "on-surface-variant": "#5a6066",
+                        "on-error": "#fff7f7",
+                        "on-tertiary": "#fdf7ff",
+                        "inverse-surface": "#0c0e11",
+                        "outline-variant": "#adb2ba",
+                        "tertiary": "#6851a3",
+                        "surface-tint": "#4353c3",
+                        "on-secondary-fixed": "#00483c",
+                        "surface": "#f8f9fd",
+                        "on-background": "#2d3339",
+                        "primary-fixed": "#7c8cff",
+                        "tertiary-fixed-dim": "#b098f0",
+                        "error-dim": "#6b0221",
+                        "tertiary-dim": "#5c4596",
+                        "tertiary-fixed": "#bea5fe",
+                        "surface-bright": "#f8f9fd",
+                        "background": "#f8f9fd",
+                        "tertiary-container": "#bea5fe",
+                        "surface-container": "#eaeef4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#005d4e",
+                        "on-tertiary-fixed-variant": "#432b7c",
+                        "primary-container": "#7c8cff",
+                        "primary": "#4353c3",
+                        "error-container": "#f97386",
+                        "surface-variant": "#dde3eb",
+                        "on-primary-container": "#000a55",
+                        "secondary-fixed-dim": "#88e5ce",
+                        "inverse-primary": "#7c8cff",
+                        "on-primary": "#faf8ff",
+                        "surface-container-highest": "#dde3eb",
+                        "on-primary-fixed-variant": "#001071",
+                        "outline": "#757b82",
+                        "surface-container-low": "#f1f4f9",
+                        "surface-container-high": "#e4e8ef",
+                        "on-secondary-fixed-variant": "#006857",
+                        "on-surface": "#2d3339",
+                        "surface-dim": "#d5dae2",
+                        "on-primary-fixed": "#000000",
+                        "secondary-fixed": "#96f4dc",
+                        "primary-fixed-dim": "#6f7ff1",
+                        "inverse-on-surface": "#9b9da1",
+                        "secondary": "#006c5b",
+                        "error": "#a8364b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="w-full h-16 sticky top-0 z-40 bg-[#f8f9fd] dark:bg-slate-950 flex justify-between items-center px-8 w-full font-['Inter'] antialiased leading-relaxed">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-[#2d3339] dark:text-slate-100">KnowledgeFlow</span>
+<div class="hidden md:flex items-center ml-8 gap-6">
+<span class="text-[#2d3339] dark:text-slate-400 hover:bg-[#f1f4f9] dark:hover:bg-slate-900/50 transition-colors duration-200 px-3 py-2 rounded-lg cursor-pointer">Dashboard</span>
+<span class="text-[#7c8cff] font-semibold px-3 py-2 rounded-lg cursor-pointer">Course Management</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary-container w-64" placeholder="Search modules..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-[#f1f4f9] rounded-full">notifications</button>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Instructor Profile" data-alt="professional instructor portrait with a friendly smile, studio lighting, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXDXRsblR1-T08pwQuSGmzT_hPmA1s4WKsFECy9YGaxumRYNhlaZ9nzeHmDWIxVeb5CNJiXblUglmtBlKfaJdDyM8gBK2kq5TTM3A04AC_SsNmVAw0L0wAbXevnfzuvYHPBMR4GCi0jX-N9-uFaoXrRz_EkWv53R09FU6hx6bhQvq5h0RsyjxP9Go9l141ojauzHpMDL7k_biMfJGR9h0ePFXilehvpg9o6DpCEmDRvTUdjbej7MfqiUEcJYJH2I0iPQVsfwKcvLE"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-16 overflow-y-auto bg-[#f1f4f9] dark:bg-slate-900 flex flex-col gap-2 p-6 font-['Inter'] text-sm tracking-wide hidden md:flex">
+<div class="mb-8 px-2">
+<div class="text-lg font-black text-[#4353c3] dark:text-[#7c8cff]">KnowledgeFlow</div>
+<div class="text-xs text-on-surface-variant opacity-70">Instructor Portal</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#4353c3] dark:text-[#7c8cff] font-bold bg-[#ffffff] dark:bg-slate-800 rounded-xl shadow-[0_8px_30px_rgba(60,80,120,0.10)]" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>Course Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">grading</span>
+<span>Grading</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span>Discussions</span>
+</a>
+</nav>
+<div class="pt-6 mt-6 border-t border-surface-variant/30 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area (Canvas) -->
+<main class="flex-grow md:ml-64 p-4 md:p-12">
+<div class="max-w-6xl mx-auto">
+<!-- Wizard Header -->
+<div class="mb-10">
+<div class="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<span>Back to Courses</span>
+</div>
+<h1 class="text-3xl font-bold text-on-surface tracking-tight mb-2">Create New Course</h1>
+<p class="text-on-surface-variant leading-relaxed">Fill in the primary details to start your journey as an instructor on KnowledgeFlow.</p>
+</div>
+<!-- Step Progress -->
+<div class="flex items-center gap-4 mb-12">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">1</div>
+<span class="font-semibold text-primary">Basics</span>
+</div>
+<div class="h-px w-16 bg-surface-variant"></div>
+<div class="flex items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold">2</div>
+<span class="font-medium">Curriculum</span>
+</div>
+<div class="h-px w-16 bg-surface-variant"></div>
+<div class="flex items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold">3</div>
+<span class="font-medium">Pricing</span>
+</div>
+</div>
+<!-- Bento-ish Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Form Area (Left & Center) -->
+<div class="lg:col-span-2 space-y-8">
+<section class="bg-surface-container-lowest p-8 rounded-3xl shadow-[0_8px_30px_rgba(60,80,120,0.05)]">
+<h2 class="text-xl font-bold mb-6 text-on-surface">Course Identity</h2>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Course Title</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container transition-all" placeholder="e.g., Advanced Quantum Computing Principles" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Subtitle</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container transition-all" placeholder="A short catchphrase that summarizes the course value" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Category</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container">
+<option>Select Category</option>
+<option>Technology</option>
+<option>Business</option>
+<option>Design</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Level</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Expert</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-2">Language</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-container">
+<option>English</option>
+<option>Spanish</option>
+<option>French</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest p-8 rounded-3xl shadow-[0_8px_30px_rgba(60,80,120,0.05)]">
+<h2 class="text-xl font-bold mb-6 text-on-surface">Course Media</h2>
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant/30 rounded-3xl p-12 flex flex-col items-center justify-center bg-surface-container-low hover:bg-white transition-all duration-300">
+<span class="material-symbols-outlined text-5xl text-primary opacity-40 mb-4 group-hover:scale-110 transition-transform">add_photo_alternate</span>
+<p class="text-on-surface font-semibold mb-1">Click to upload course thumbnail</p>
+<p class="text-xs text-on-surface-variant">Optimal size 1280x720 (16:9). PNG, JPG, or WebP.</p>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+</section>
+<div class="flex justify-between items-center pt-4">
+<button class="px-8 py-3 text-primary font-bold hover:bg-surface-container transition-colors rounded-xl">Save Draft</button>
+<button class="px-10 py-3 bg-gradient-to-br from-primary to-primary-fixed text-on-primary font-bold rounded-xl shadow-[0_4px_15px_rgba(67,83,195,0.3)] hover:scale-105 active:scale-95 transition-all">Next: Curriculum</button>
+</div>
+</div>
+<!-- Sidebar (Right) -->
+<div class="space-y-8">
+<!-- Live Preview Card -->
+<div class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-[0_20px_40px_rgba(60,80,120,0.08)] flex flex-col border border-surface-container-low">
+<div class="p-4 border-b border-surface-variant/20 bg-surface">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Live Preview</span>
+</div>
+<div class="w-full aspect-video bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="minimalist modern office setup with laptop and abstract digital art on screen, clean and professional look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXphQ7gCOoKgZCo9NCwOXh9AEDDMfng4wr5eMpMgxlOE7Pm0r7YK_fxmxawg0iX505m3KMctDYA03LO6B3ymLCm0gJmu7oXfNk6IK4VFZ3S40HNBXJsLpzX2bhCR48DMN3hOo3kwuJXwF9xm9e0xHx1epaMbmMcg0MI9I6PcH720-pUi3Bdn_sdwhkMmHWSCCp0xZU5e6EUlsRQmWmrmi3-pY8P0uZYlar7CkeRMMXSPZWIB3mttpFMusugIkuU4-O-4fpgFEM-38"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-center">
+<span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[10px] text-white font-bold uppercase">Technology</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-lg font-bold text-on-surface mb-2 leading-tight">Your Course Title Here</h3>
+<div class="flex items-center gap-2 mb-4">
+<div class="h-5 w-5 rounded-full overflow-hidden">
+<img alt="Instructor" data-alt="close-up of instructor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWIdO-BZb5EWn5Fx0PTzl9z_ZzRUGjFYcpjd7WpIyUz8C4AVF3neFft8mOaQoV6WNHafShmoiQVhOURCZhbq5zalcluGrkdH3OS4Daix50KGG3pgGqlQ-GKyysOg7NADunFwhnNCv1BA90-LgYQ0cqrKsqpOplTgH3fGCd7Ei9d12Y9FWD0rTfsSe8YeJ92ZbiQ47v7IIMDtwQrx53a6cMQDCKNnXgJ3_lepwLRcWGkuDhugD4-dCs_DTwlIkbi_TX3O8gBS0J1MU"/>
+</div>
+<span class="text-xs text-on-surface-variant">Instructor Name</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">New</span>
+</div>
+<span class="text-lg font-black text-primary">$0.00</span>
+</div>
+</div>
+</div>
+<!-- Validation Checklist -->
+<div class="bg-primary-container/10 p-8 rounded-3xl border border-primary-container/20">
+<h3 class="text-sm font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">fact_check</span>
+                                Completion Progress
+                            </h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs font-medium text-on-surface-variant">Step 1: Basic Info</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline-variant text-lg">radio_button_unchecked</span>
+<div class="space-y-1">
+<span class="text-xs font-medium text-on-surface-variant opacity-60">Step 2: Upload 3 Lessons</span>
+<p class="text-[10px] text-on-surface-variant/50">Minimum required for publishing</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline-variant text-lg">radio_button_unchecked</span>
+<span class="text-xs font-medium text-on-surface-variant opacity-60">Step 3: Set Curriculum</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline-variant text-lg">radio_button_unchecked</span>
+<span class="text-xs font-medium text-on-surface-variant opacity-60">Step 4: Pricing Model</span>
+</li>
+</ul>
+<div class="mt-8 p-4 bg-white/40 rounded-xl">
+<p class="text-[11px] leading-relaxed text-on-surface-variant italic">"A compelling title increases student enrollment by up to 40%."</p>
+<p class="text-[10px] font-bold text-primary mt-2 uppercase">— Instructor Tip</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

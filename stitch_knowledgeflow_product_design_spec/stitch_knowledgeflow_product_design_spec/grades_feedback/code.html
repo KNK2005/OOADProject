@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#00483c",
+            "secondary": "#006c5b",
+            "surface-variant": "#dde3eb",
+            "secondary-container": "#96f4dc",
+            "error-dim": "#6b0221",
+            "error": "#a8364b",
+            "tertiary-fixed": "#bea5fe",
+            "surface-dim": "#d5dae2",
+            "secondary-fixed": "#96f4dc",
+            "outline-variant": "#adb2ba",
+            "on-tertiary-fixed-variant": "#432b7c",
+            "on-secondary": "#e3fff5",
+            "primary-dim": "#3647b7",
+            "on-primary-fixed": "#000000",
+            "tertiary": "#6851a3",
+            "surface-bright": "#f8f9fd",
+            "primary-fixed-dim": "#6f7ff1",
+            "on-tertiary-fixed": "#22005b",
+            "on-secondary-container": "#005d4e",
+            "tertiary-dim": "#5c4596",
+            "tertiary-container": "#bea5fe",
+            "secondary-fixed-dim": "#88e5ce",
+            "error-container": "#f97386",
+            "background": "#f8f9fd",
+            "on-primary": "#faf8ff",
+            "surface": "#f8f9fd",
+            "tertiary-fixed-dim": "#b098f0",
+            "primary-container": "#7c8cff",
+            "on-tertiary-container": "#3a2273",
+            "on-surface": "#2d3339",
+            "outline": "#757b82",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#0c0e11",
+            "on-tertiary": "#fdf7ff",
+            "on-background": "#2d3339",
+            "surface-container-high": "#e4e8ef",
+            "on-secondary-fixed-variant": "#006857",
+            "on-error": "#fff7f7",
+            "primary-fixed": "#7c8cff",
+            "on-primary-fixed-variant": "#001071",
+            "surface-container-highest": "#dde3eb",
+            "inverse-primary": "#7c8cff",
+            "inverse-on-surface": "#9b9da1",
+            "surface-container-low": "#f1f4f9",
+            "surface-tint": "#4353c3",
+            "secondary-dim": "#005e4f",
+            "on-error-container": "#6e0523",
+            "surface-container": "#eaeef4",
+            "primary": "#4353c3",
+            "on-primary-container": "#000a55",
+            "on-surface-variant": "#5a6066"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8f9fd; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    .glass-effect { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }
+    .no-line-boundary { border: none !important; }
+    .tonal-shadow { shadow: 0 8px 30px rgba(60, 80, 120, 0.10); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- SideNavBar Anchor -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 rounded-r-none bg-[#f1f4f9] dark:bg-slate-900 shadow-[0_8px_30px_rgba(60,80,120,0.10)] p-4 space-y-2 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-black text-[#4353c3] dark:text-[#7c8cff]">KnowledgeFlow</h1>
+<p class="text-xs opacity-60 text-on-surface">The Digital Sanctuary</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-300 opacity-80 font-['Inter'] text-sm leading-6 hover:bg-white/50 dark:hover:bg-white/5 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-300 opacity-80 font-['Inter'] text-sm leading-6 hover:bg-white/50 dark:hover:bg-white/5 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">auto_stories</span> Catalog
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-300 opacity-80 font-['Inter'] text-sm leading-6 hover:bg-white/50 dark:hover:bg-white/5 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">school</span> My Learning
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-300 opacity-80 font-['Inter'] text-sm leading-6 hover:bg-white/50 dark:hover:bg-white/5 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">assignment</span> Assignments
+      </a>
+<!-- Active State: Grades -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#7c8cff] text-white rounded-xl shadow-sm font-semibold font-['Inter'] text-sm leading-6" href="#">
+<span class="material-symbols-outlined">grade</span> Grades
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-300 opacity-80 font-['Inter'] text-sm leading-6 hover:bg-white/50 dark:hover:bg-white/5 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+      </a>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-2xl text-on-primary-container text-center">
+<p class="text-xs font-semibold mb-2">Ready to grow?</p>
+<button class="bg-surface-container-lowest text-primary text-xs font-bold py-2 px-4 rounded-lg w-full">Explore Courses</button>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="w-full top-0 sticky z-40 bg-[#f8f9fd] dark:bg-slate-950 flex justify-between items-center px-6 py-3 border-b border-opacity-15 border-[#2d3339] md:pl-72">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary-fixed" placeholder="Search insights..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#2d3339] dark:text-slate-400 hover:bg-[#f1f4f9] rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#2d3339] dark:text-slate-400 hover:bg-[#f1f4f9] rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="Learner profile avatar" class="w-full h-full object-cover" data-alt="professional portrait of a young woman with a friendly expression in a brightly lit studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFsxht31iedKDLBXgdfuRjSDBsDi-56c8O3BXc0Td5fyMDJbjtS2pwwJdI1NQ2pdU80nKxXyCUpa-ZQIZSYM8lJauC55Z9CvF_7DPwydmulLi-zfoPBJQsR0Zj6U4rmJAn9Lebsg1dU-kIXuTcA8rPK_FoqhwD0zaUZpsSzzRbRXRGS-W8ptalJ6PlXXXB1YQ-wdRxipEroaKVqBtVTSCWaxUAmcXpQ2Eqmwx-5Sjt_AWDJYtpy0qSkyj3myzU4xLlWoqrhzc8biI"/>
+</div>
+</div>
+</header>
+<main class="md:ml-64 p-6 md:p-10 space-y-10">
+<!-- Page Header & Summary Bento Grid -->
+<section>
+<div class="mb-8">
+<h2 class="text-3xl font-bold tracking-tight text-on-surface font-headline">Academic Sanctuary</h2>
+<p class="text-on-surface-variant body-lg">Reflect on your progress and nurture your growth.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Score Overview Card -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-[0_8px_30px_rgba(60,80,120,0.05)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-bl-full -mr-8 -mt-8"></div>
+<p class="text-xs font-bold tracking-widest text-primary uppercase mb-4">Current Standing</p>
+<div class="flex items-end gap-2">
+<span class="text-5xl font-black text-on-surface">92.4</span>
+<span class="text-xl text-primary font-semibold mb-1">%</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-2">Overall Performance Score</p>
+<div class="mt-6 flex items-center gap-2 text-secondary font-medium text-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+2.1% from last month</span>
+</div>
+</div>
+<!-- Assessments Card -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-[0_8px_30px_rgba(60,80,120,0.05)]">
+<p class="text-xs font-bold tracking-widest text-primary uppercase mb-4">Milestones</p>
+<div class="flex items-center gap-6">
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="40" cy="40" fill="none" r="36" stroke="#eaeef4" stroke-width="8"></circle>
+<circle cx="40" cy="40" fill="none" r="36" stroke="#7FDCC5" stroke-dasharray="226" stroke-dashoffset="45" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-lg font-bold text-on-surface">18</span>
+</div>
+<div>
+<p class="text-2xl font-bold text-on-surface">Completed</p>
+<p class="text-sm text-on-surface-variant">out of 22 assessments</p>
+</div>
+</div>
+</div>
+<!-- Trend Line Card -->
+<div class="bg-surface-container-lowest p-8 rounded-3xl shadow-[0_8px_30px_rgba(60,80,120,0.05)] flex flex-col justify-between">
+<div>
+<p class="text-xs font-bold tracking-widest text-primary uppercase mb-1">Weekly Momentum</p>
+<p class="text-sm text-on-surface-variant">Consistency is your strength</p>
+</div>
+<div class="flex items-end gap-1 h-12 mt-4">
+<div class="w-full bg-primary/20 rounded-t-full h-3/4"></div>
+<div class="w-full bg-primary/20 rounded-t-full h-2/3"></div>
+<div class="w-full bg-primary/20 rounded-t-full h-1/2"></div>
+<div class="w-full bg-primary/20 rounded-t-full h-5/6"></div>
+<div class="w-full bg-primary rounded-t-full h-full"></div>
+<div class="w-full bg-primary/20 rounded-t-full h-4/5"></div>
+<div class="w-full bg-primary/20 rounded-t-full h-2/3"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Course Grades Section -->
+<section class="space-y-6">
+<div class="flex justify-between items-center px-2">
+<h3 class="text-xl font-bold text-on-surface">Course Performance Details</h3>
+<button class="text-sm font-semibold text-primary flex items-center gap-1">
+          View Full Transcript <span class="material-symbols-outlined text-sm">north_east</span>
+</button>
+</div>
+<!-- Grade Card 1 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0_8px_30px_rgba(60,80,120,0.03)] border-l-8 border-[#7FDCC5]">
+<div class="p-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Advanced Cognitive Architectures</h4>
+<p class="text-sm text-on-surface-variant">Instructor: Dr. Elara Vance • Semester Fall 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-outline uppercase tracking-widest">Final Grade</p>
+<p class="text-2xl font-black text-on-surface">A <span class="text-sm font-medium text-on-surface-variant opacity-60">(94/100)</span></p>
+</div>
+<button class="p-3 bg-surface-container-low rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Expanded Content: Rubric & Feedback -->
+<div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
+<!-- Rubric Details -->
+<div class="space-y-6">
+<h5 class="text-sm font-bold tracking-widest text-primary uppercase">Assessment Breakdown</h5>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-4 bg-surface-container-low rounded-2xl">
+<span class="text-sm font-medium text-on-surface">Theoretical Frameworks</span>
+<div class="flex items-center gap-3">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[98%]"></div>
+</div>
+<span class="text-xs font-bold text-secondary">98/100</span>
+</div>
+</div>
+<div class="flex justify-between items-center p-4 bg-surface-container-low rounded-2xl">
+<span class="text-sm font-medium text-on-surface">Case Study Analysis</span>
+<div class="flex items-center gap-3">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[92%]"></div>
+</div>
+<span class="text-xs font-bold text-secondary">92/100</span>
+</div>
+</div>
+<div class="flex justify-between items-center p-4 bg-surface-container-low rounded-2xl">
+<span class="text-sm font-medium text-on-surface">Peer Review Participation</span>
+<div class="flex items-center gap-3">
+<div class="w-24 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+<span class="text-xs font-bold text-primary">85/100</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Feedback & Recs Panel -->
+<div class="bg-surface-container-low p-6 rounded-3xl space-y-6">
+<div>
+<h5 class="text-sm font-bold tracking-widest text-primary uppercase mb-3">Instructor Feedback</h5>
+<p class="text-sm leading-relaxed text-on-surface-variant italic">
+                  "Your exploration of neuroplasticity in artificial neural networks was groundbreaking. You demonstrated a deep understanding of the core concepts. For the next module, try to incorporate more diverse data sets in your case studies."
+                </p>
+</div>
+<div class="pt-4 border-t border-outline-variant/20">
+<h5 class="text-xs font-bold text-on-surface uppercase mb-3">Path to Improvement</h5>
+<div class="flex gap-3">
+<div class="w-1 h-auto bg-tertiary rounded-full"></div>
+<p class="text-sm text-on-surface-variant">Recommended Reading: <span class="text-tertiary font-semibold cursor-pointer">'The Elastic Brain' by S. Miller</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Grade Card 2 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0_8px_30px_rgba(60,80,120,0.03)] border-l-8 border-[#BFA6FF]">
+<div class="p-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">data_exploration</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Data Visualization Ethics</h4>
+<p class="text-sm text-on-surface-variant">Instructor: Prof. Marcus Thorne • Semester Fall 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-outline uppercase tracking-widest">Final Grade</p>
+<p class="text-2xl font-black text-on-surface">B+ <span class="text-sm font-medium text-on-surface-variant opacity-60">(88/100)</span></p>
+</div>
+<button class="p-3 bg-surface-container-low rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Grade Card 3 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0_8px_30px_rgba(60,80,120,0.03)] border-l-8 border-[#7C8CFF]">
+<div class="p-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">brush</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-on-surface">Systems Design Systems</h4>
+<p class="text-sm text-on-surface-variant">Instructor: Sarah Jenkins • Semester Fall 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-outline uppercase tracking-widest">Final Grade</p>
+<p class="text-2xl font-black text-on-surface">A- <span class="text-sm font-medium text-on-surface-variant opacity-60">(91/100)</span></p>
+</div>
+<button class="p-3 bg-surface-container-low rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Support Section -->
+<section class="mt-16 bg-surface-container p-10 rounded-[3rem] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-10">
+<div class="relative z-10 max-w-lg">
+<h3 class="text-2xl font-bold text-on-surface mb-4">A Note on Your Progress</h3>
+<p class="text-on-surface-variant leading-relaxed">
+          Grades are mere snapshots of a single moment in time. Your journey of understanding is a lifelong narrative. If you feel any score doesn't reflect your effort, our sanctuary is open for dialogue.
+        </p>
+<div class="mt-8 flex gap-4">
+<button class="px-8 py-3 bg-primary text-white font-bold rounded-2xl shadow-lg hover:opacity-90 transition-all">Schedule a Review</button>
+<button class="px-8 py-3 bg-surface-container-lowest text-primary font-bold rounded-2xl transition-all">Contact Support</button>
+</div>
+</div>
+<div class="relative z-10 w-full md:w-72 h-48 rounded-3xl overflow-hidden shadow-2xl">
+<img alt="Supportive study group" class="w-full h-full object-cover" data-alt="a diverse group of students sitting around a light wood table in a modern, plant-filled library talking and smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7onjrEKu5mybuxakBHXSIIxeFulkMDfr6_NKtCWYEqeyKWbhX-u0Z-iMhV-IqC2Z1RCOPg1V3NHqGrSFAdDRa27L9zvwHl2gJRkWQKrCYCtLM5lbwifU6qb5yOcAgMlB12-L4VTdSqUKC-guTp8NdrCL27nP2KjagMYWtot1PUN27109c_pNozu9LvVQ7ILqbaThlT66W4jQP132MAh4ppp-KQ3IjEHk7Nw7QwlS6tyIq09Tc0J4cTp0BgOZ_KN4vt9CQ8jAIX64"/>
+</div>
+<!-- Decorative Orbs -->
+<div class="absolute -bottom-20 -right-20 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl"></div>
+</section>
+</main>
+<!-- BottomNavBar Anchor (Mobile Only) -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full glass-effect z-50 flex justify-around items-center py-4 px-2 border-t border-outline-variant/10">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px] font-medium">Learn</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grade</span>
+<span class="text-[10px] font-bold">Grades</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</footer>
+</body></html>

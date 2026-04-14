@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KnowledgeFlow Instructor Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#6e0523",
+                    "on-tertiary-container": "#3a2273",
+                    "on-tertiary-fixed": "#22005b",
+                    "on-secondary": "#e3fff5",
+                    "secondary-container": "#96f4dc",
+                    "primary-dim": "#3647b7",
+                    "secondary-dim": "#005e4f",
+                    "on-surface-variant": "#5a6066",
+                    "on-error": "#fff7f7",
+                    "on-tertiary": "#fdf7ff",
+                    "inverse-surface": "#0c0e11",
+                    "outline-variant": "#adb2ba",
+                    "tertiary": "#6851a3",
+                    "surface-tint": "#4353c3",
+                    "on-secondary-fixed": "#00483c",
+                    "surface": "#f8f9fd",
+                    "on-background": "#2d3339",
+                    "primary-fixed": "#7c8cff",
+                    "tertiary-fixed-dim": "#b098f0",
+                    "error-dim": "#6b0221",
+                    "tertiary-dim": "#5c4596",
+                    "tertiary-fixed": "#bea5fe",
+                    "surface-bright": "#f8f9fd",
+                    "background": "#f8f9fd",
+                    "tertiary-container": "#bea5fe",
+                    "surface-container": "#eaeef4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#005d4e",
+                    "on-tertiary-fixed-variant": "#432b7c",
+                    "primary-container": "#7c8cff",
+                    "primary": "#4353c3",
+                    "error-container": "#f97386",
+                    "surface-variant": "#dde3eb",
+                    "on-primary-container": "#000a55",
+                    "secondary-fixed-dim": "#88e5ce",
+                    "inverse-primary": "#7c8cff",
+                    "on-primary": "#faf8ff",
+                    "surface-container-highest": "#dde3eb",
+                    "on-primary-fixed-variant": "#001071",
+                    "outline": "#757b82",
+                    "surface-container-low": "#f1f4f9",
+                    "surface-container-high": "#e4e8ef",
+                    "on-secondary-fixed-variant": "#006857",
+                    "on-surface": "#2d3339",
+                    "surface-dim": "#d5dae2",
+                    "on-primary-fixed": "#000000",
+                    "secondary-fixed": "#96f4dc",
+                    "primary-fixed-dim": "#6f7ff1",
+                    "inverse-on-surface": "#9b9da1",
+                    "secondary": "#006c5b",
+                    "error": "#a8364b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fd;
+        }
+    </style>
+</head>
+<body class="text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#f1f4f9] dark:bg-slate-900 flex-col gap-2 p-6 z-50 font-['Inter'] text-sm tracking-wide">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg overflow-hidden">
+<img alt="KnowledgeFlow Logo" data-alt="Abstract geometric logo for KnowledgeFlow with soft lavender and blue tones on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVXFvaroLyC08A2PiLCkARblqn62xF-Y_A-ByPaWmx0HBY4bAISiN_4TuEMPkeDGUBCqAuWOFmkgjsopBjUhr-1e0YuseDzTpKo96527KeiHJ_HUxi3J6eihG1mFTbNM6adbsERHshNXSYHY3kPt6ojDPVnSnCeROfT2K2gc99VeGau-WRElipGToLwlAg1B_GWCxAz7jlbmbJ8WwpiHfMC4uEqGw4lyQOrhUCooqYMDw5kMN_cwIcn3hzIHVK5WSGiUzonlNnR-I"/>
+</div>
+<div>
+<h1 class="text-lg font-black text-[#4353c3] dark:text-[#7c8cff]">KnowledgeFlow</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] opacity-60">Instructor Portal</p>
+</div>
+</div>
+<nav class="flex-grow flex flex-col gap-2">
+<!-- Active Navigation Logic applied to Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-[#4353c3] dark:text-[#7c8cff] font-bold bg-[#ffffff] dark:bg-slate-800 rounded-xl shadow-[0_8px_30px_rgba(60,80,120,0.10)] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span>Course Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="grading">grading</span>
+<span>Grading</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>Discussions</span>
+</a>
+</nav>
+<button class="mt-8 mb-4 w-full py-4 rounded-xl bg-gradient-to-br from-primary to-primary-fixed text-on-primary font-semibold shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">
+            Create New Module
+        </button>
+<div class="border-t border-outline-variant/10 pt-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#2d3339] dark:text-slate-400 opacity-70 hover:opacity-100 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopNavBar (Authority: JSON) -->
+<header class="w-full h-16 sticky top-0 z-40 bg-[#f8f9fd] dark:bg-slate-950 flex justify-between items-center px-8 font-['Inter'] antialiased leading-relaxed">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#f1f4f9] dark:hover:bg-slate-900/50 transition-colors duration-200 text-[#2d3339] dark:text-slate-400">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/20 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-background">Dr. Elena Vance</p>
+<p class="text-[10px] text-outline">Lead Instructor</p>
+</div>
+<img alt="Instructor Profile" class="w-10 h-10 rounded-xl object-cover ring-2 ring-primary-container/20" data-alt="Professional headshot of a friendly female instructor with a warm smile, soft natural lighting, office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb8zcpgtWV5m04Ko-qzmITGKrO8B6wRXWog5UXoH9hWRZlXBdaytjH04kfu3XdC_OqRJGHIGPFn-7Wuixh0Q5ac6hTkvrN7ZHFlYNjCTkMrRdTT3a8Chq-M2zFLrfgxp0zZrHiPbD96qETZSU5n8-Y1FtnX1zmdni0OF5xO7HqxOKIb_4yMEG7uFnDkvh6d4d2-XL4ugbgQEoZreFJJ4rwSSxVB4buHsH1696Mwze675f6mAHt-zOKXg98xFbuDWcwZiObPTZeQ-4"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Welcome Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Dashboard Overview</h2>
+<p class="text-on-surface-variant mt-1">Welcome back, Elena. Here's what's happening today.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-xl bg-surface-container-lowest text-primary font-semibold text-sm shadow-sm hover:bg-surface-container-low transition-colors">Download Report</button>
+<button class="px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-sm shadow-lg active:scale-95 transition-all">Quick Add</button>
+</div>
+</div>
+<!-- KPI Cards - Bento Style -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-[0_8px_30px_rgba(60,80,120,0.05)] border-l-4 border-primary transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+</div>
+<span class="text-secondary text-xs font-bold">+12%</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Total learners</p>
+<h3 class="text-2xl font-bold text-on-surface mt-1">1,284</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-[0_8px_30px_rgba(60,80,120,0.05)] border-l-4 border-tertiary transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="book">book</span>
+</div>
+<span class="text-on-surface-variant text-xs">Active</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Active courses</p>
+<h3 class="text-2xl font-bold text-on-surface mt-1">14</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-[0_8px_30px_rgba(60,80,120,0.05)] border-l-4 border-secondary transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/20 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="task_alt">task_alt</span>
+</div>
+<span class="text-secondary text-xs font-bold">+5.4%</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Completion rate</p>
+<h3 class="text-2xl font-bold text-on-surface mt-1">89.2%</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[24px] shadow-[0_8px_30px_rgba(60,80,120,0.05)] border-l-4 border-error-container transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error-container/20 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-on-surface-variant text-xs">Rating</span>
+</div>
+<p class="text-on-surface-variant text-sm font-medium">Avg rating</p>
+<h3 class="text-2xl font-bold text-on-surface mt-1">4.9</h3>
+</div>
+</div>
+<!-- Middle Section: Trends & Grading -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Enrollment Trend Chart (Representational) -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-[32px] p-8 flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Enrollment &amp; Revenue Trends</h3>
+<p class="text-sm text-on-surface-variant">Data visualized for the last 6 months</p>
+</div>
+<select class="bg-surface-container-lowest border-none rounded-xl text-xs font-semibold px-4 py-2 outline-none shadow-sm">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="flex-grow flex items-end justify-between gap-4 h-64 px-4">
+<!-- Simulated Chart Bars with Tonal Depth -->
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/40 rounded-t-xl h-24 relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface-container-lowest text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">120</div>
+</div>
+<span class="text-[10px] font-bold text-outline">JAN</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-container/40 rounded-t-xl h-32 relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface-container-lowest text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">145</div>
+</div>
+<span class="text-[10px] font-bold text-outline">FEB</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-primary-container/60 rounded-t-xl h-48 relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface-container-lowest text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">189</div>
+</div>
+<span class="text-[10px] font-bold text-outline">MAR</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-container/60 rounded-t-xl h-40 relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface-container-lowest text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">160</div>
+</div>
+<span class="text-[10px] font-bold text-outline">APR</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-primary rounded-t-xl h-56 relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface-container-lowest text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">210</div>
+</div>
+<span class="text-[10px] font-bold text-outline">MAY</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-secondary rounded-t-xl h-64 relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface-container-lowest text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">245</div>
+</div>
+<span class="text-[10px] font-bold text-outline">JUN</span>
+</div>
+</div>
+</div>
+<!-- Grading Queue Panel -->
+<div class="bg-surface-container-lowest rounded-[32px] p-8 shadow-[0_8px_30px_rgba(60,80,120,0.05)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold text-on-surface">Grading Queue</h3>
+<span class="bg-error-container/20 text-on-error-container px-2 py-1 rounded-lg text-[10px] font-bold">4 PENDING</span>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-primary uppercase tracking-wider">UI Design 101</p>
+<span class="text-[10px] text-outline">2h ago</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Module 4: Typography Quiz</p>
+<p class="text-xs text-on-surface-variant mt-1">Submitted by: Marcus Thorne</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-secondary uppercase tracking-wider">Advanced React</p>
+<span class="text-[10px] text-outline">5h ago</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Final Project Submission</p>
+<p class="text-xs text-on-surface-variant mt-1">Submitted by: Sarah Chen</p>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<p class="text-xs font-bold text-primary uppercase tracking-wider">UI Design 101</p>
+<span class="text-[10px] text-outline">1d ago</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Module 3: Color Theory Case Study</p>
+<p class="text-xs text-on-surface-variant mt-1">Submitted by: Jamie Low</p>
+</div>
+</div>
+<button class="w-full mt-6 py-3 rounded-xl border border-primary/20 text-primary font-bold text-sm hover:bg-primary-container/10 transition-all">
+                        View All Tasks
+                    </button>
+</div>
+</div>
+<!-- Bottom Section: At-Risk & Discussions -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- At-Risk Learners -->
+<div class="bg-surface-container-lowest rounded-[32px] p-8 shadow-[0_8px_30px_rgba(60,80,120,0.05)]">
+<div class="flex items-center gap-2 mb-6">
+<h3 class="text-xl font-bold text-on-surface">At-Risk Learners</h3>
+<span class="material-symbols-outlined text-error text-lg" data-icon="warning">warning</span>
+</div>
+<div class="overflow-hidden">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between p-2">
+<div class="flex items-center gap-4">
+<img alt="Student" class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a young male student looking thoughtful, soft focus library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqw3GexKgMl4awpoGmsDdcglTZLPPfOLupniYs9pq99eb1Kmb5D7R-9mOhoRiBry4ON6mdI4pTUKW0EQkBJ6pKkro4Dx7qX-UEIGpjFm4oHNsV4YRJpR_K-DNW14UWQv6IhuOcOqNJ1jhT7LGL5yO7449lT97SwSz7FDIgUPTwzziFiyMm4grV1nO1-XKu0ezOGb3H1BSMsbN5haunZ8YzVrCVJeFQI57VtjQN5T70H62IuRLvf4DYiKOT6ab7oABzOLwdvULR0eI"/>
+<div>
+<p class="text-sm font-bold text-on-surface">David Miller</p>
+<p class="text-xs text-on-surface-variant">Inactivity: 8 days</p>
+</div>
+</div>
+<div class="text-right">
+<div class="w-24 bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error w-[15%] h-full"></div>
+</div>
+<p class="text-[10px] text-error font-bold mt-1">15% Progress</p>
+</div>
+<button class="p-2 text-primary hover:bg-primary/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-2">
+<div class="flex items-center gap-4">
+<img alt="Student" class="w-10 h-10 rounded-full object-cover" data-alt="Close up of a male student with glasses, smiling slightly, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAov_1F1ypvBBA9oNS70dUWkUYOFymIR31kFRylKw0yN42Q8RW2x7kHvkiFQJO8F2MjW2Ac7w3LxgKkThMzjzuHYcaKLAbbycGBsjJptDsVnybr22ETB-Hr1ssdSFbGvaSL7B78FTppsUTajuTqWdsUyzRBUBOEbC0qXMEb4YfhePE6QIU-_FNCWhvb372GBq8WI8Ye_aSbCiioPLwRuzYxcUlRYmhyrs6OHndAQeOR-VA2zBbPU-25rnxZeInR8e02ipVZSuJZDd4"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Arthur Pendragon</p>
+<p class="text-xs text-on-surface-variant">Low Quiz Scores (Avg: 62%)</p>
+</div>
+</div>
+<div class="text-right">
+<div class="w-24 bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-error w-[42%] h-full"></div>
+</div>
+<p class="text-[10px] text-error font-bold mt-1">42% Progress</p>
+</div>
+<button class="p-2 text-primary hover:bg-primary/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Discussions -->
+<div class="bg-surface-container-lowest rounded-[32px] p-8 shadow-[0_8px_30px_rgba(60,80,120,0.05)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold text-on-surface">Recent Discussions</h3>
+<a class="text-xs font-bold text-primary hover:underline" href="#">View Forum</a>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4 items-start border-l-2 border-secondary-container pl-4">
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-xs font-bold text-on-surface">Alex Rivera</p>
+<span class="text-[10px] text-outline">In "Module 5: Grid Systems"</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 italic">"I'm having trouble understanding the fraction unit (fr) in CSS Grid. Is it better than percentage?"</p>
+<button class="mt-2 text-xs font-bold text-secondary flex items-center gap-1 hover:gap-2 transition-all">
+                                    Respond <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="flex gap-4 items-start border-l-2 border-primary-container pl-4">
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-xs font-bold text-on-surface">Sophie Mueller</p>
+<span class="text-[10px] text-outline">In "General Feedback"</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2 italic">"The last video lecture had some audio sync issues around the 12-minute mark. Just letting you know!"</p>
+<button class="mt-2 text-xs font-bold text-primary flex items-center gap-1 hover:gap-2 transition-all">
+                                    Thank User <span class="material-symbols-outlined text-xs" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Decoration -->
+<footer class="p-8 text-center opacity-30 text-[10px] uppercase tracking-widest font-bold">
+            © 2024 KnowledgeFlow Learning Systems • Instructor Ecosystem
+        </footer>
+</main>
+<!-- Floating Action Button (FAB) suppressed on dashboard per rules if it conflicts with "Quick Add" in TopAppBar/Header -->
+</body></html>

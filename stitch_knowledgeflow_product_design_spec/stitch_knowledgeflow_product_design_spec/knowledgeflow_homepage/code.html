@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#7c8cff",
+                    "on-error": "#fff7f7",
+                    "on-primary-fixed-variant": "#001071",
+                    "inverse-surface": "#0c0e11",
+                    "surface-container-high": "#e4e8ef",
+                    "on-tertiary": "#fdf7ff",
+                    "on-background": "#2d3339",
+                    "on-secondary-fixed-variant": "#006857",
+                    "outline": "#757b82",
+                    "on-surface": "#2d3339",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#b098f0",
+                    "primary-container": "#7c8cff",
+                    "on-tertiary-container": "#3a2273",
+                    "on-primary-container": "#000a55",
+                    "primary": "#4353c3",
+                    "on-surface-variant": "#5a6066",
+                    "on-error-container": "#6e0523",
+                    "surface-container": "#eaeef4",
+                    "surface-container-low": "#f1f4f9",
+                    "surface-tint": "#4353c3",
+                    "secondary-dim": "#005e4f",
+                    "surface-container-highest": "#dde3eb",
+                    "inverse-primary": "#7c8cff",
+                    "inverse-on-surface": "#9b9da1",
+                    "on-tertiary-fixed-variant": "#432b7c",
+                    "on-secondary": "#e3fff5",
+                    "primary-dim": "#3647b7",
+                    "outline-variant": "#adb2ba",
+                    "tertiary-fixed": "#bea5fe",
+                    "surface-dim": "#d5dae2",
+                    "secondary-fixed": "#96f4dc",
+                    "on-secondary-fixed": "#00483c",
+                    "secondary": "#006c5b",
+                    "surface-variant": "#dde3eb",
+                    "secondary-container": "#96f4dc",
+                    "error-dim": "#6b0221",
+                    "error": "#a8364b",
+                    "secondary-fixed-dim": "#88e5ce",
+                    "error-container": "#f97386",
+                    "background": "#f8f9fd",
+                    "surface": "#f8f9fd",
+                    "on-primary": "#faf8ff",
+                    "on-tertiary-fixed": "#22005b",
+                    "on-secondary-container": "#005d4e",
+                    "tertiary-dim": "#5c4596",
+                    "tertiary-container": "#bea5fe",
+                    "on-primary-fixed": "#000000",
+                    "surface-bright": "#f8f9fd",
+                    "tertiary": "#6851a3",
+                    "primary-fixed-dim": "#6f7ff1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fd; color: #2d3339; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }
+        .serene-gradient { background: linear-gradient(135deg, #4353c3 0%, #7c8cff 100%); }
+        .soft-shadow { box-shadow: 0 8px 30px rgba(60, 80, 120, 0.10); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f1f4f9] dark:bg-slate-900 shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center px-8 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-tight text-[#2d3339] dark:text-slate-100 font-headline">KnowledgeFlow</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-['Inter'] font-medium text-sm tracking-wide">
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] transition-opacity duration-300" href="#">Features</a>
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] transition-opacity duration-300" href="#">Courses</a>
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] transition-opacity duration-300" href="#">For Instructors</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-['Inter'] font-medium text-sm text-[#2d3339] dark:text-slate-400 hover:opacity-80 cursor-pointer active:scale-95 transition-all">Log In</button>
+<button class="serene-gradient text-on-primary px-6 py-2.5 rounded-xl font-['Inter'] font-semibold text-sm shadow-sm active:scale-95 transition-all">Sign Up</button>
+</div>
+</nav>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-24 md:py-32 px-8">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-container opacity-10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-tertiary-container opacity-10 blur-[120px] rounded-full"></div>
+</div>
+<div class="max-w-7xl mx-auto relative z-10 text-center">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full mb-8">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-semibold tracking-widest uppercase text-on-surface-variant">The Future of LMS</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-extrabold text-on-surface tracking-tight mb-8 leading-[1.1]">
+                    The Digital Sanctuary for <br/> <span class="text-primary">Lifelong Learning.</span>
+</h1>
+<p class="max-w-2xl mx-auto text-lg md:text-xl text-on-surface-variant leading-relaxed mb-12">
+                    Escape the clutter. Experience a calm, distraction-free environment for deep learning, paired with a powerful, intuitive engine for creators.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4">
+<button class="serene-gradient text-on-primary px-10 py-4 rounded-xl text-lg font-bold shadow-lg hover:opacity-90 active:scale-95 transition-all w-full md:w-auto">
+                        Start Learning
+                    </button>
+<button class="bg-surface-container-highest text-on-surface px-10 py-4 rounded-xl text-lg font-bold hover:bg-surface-container-high active:scale-95 transition-all w-full md:w-auto">
+                        Teach on KnowledgeFlow
+                    </button>
+</div>
+</div>
+</section>
+<!-- Value Prop Section -->
+<section class="py-20 bg-surface-container-low px-8">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="flex flex-col items-center text-center p-8">
+<div class="w-16 h-16 bg-primary-container/20 rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-fixed text-4xl">spa</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-3">Calm by Design</h3>
+<p class="text-on-surface-variant leading-relaxed">Interfaces that breathe. We prioritize focus and cognitive ease over visual noise.</p>
+</div>
+<div class="flex flex-col items-center text-center p-8">
+<div class="w-16 h-16 bg-secondary-container/30 rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-4xl">psychology</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-3">AI-Powered Insights</h3>
+<p class="text-on-surface-variant leading-relaxed">Predictive analytics that understand your learning pace and suggest the next best step.</p>
+</div>
+<div class="flex flex-col items-center text-center p-8">
+<div class="w-16 h-16 bg-tertiary-container/30 rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary text-4xl">hub</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-3">Unified Ecosystem</h3>
+<p class="text-on-surface-variant leading-relaxed">Courses, communities, and certificates in one fluid, high-performance workspace.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Two-Sided Showcase -->
+<section class="py-24 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- For Learners -->
+<div class="bg-surface-container-lowest rounded-3xl p-10 soft-shadow group overflow-hidden">
+<div class="mb-8">
+<span class="text-xs font-bold tracking-widest uppercase text-primary mb-2 block">Student Experience</span>
+<h2 class="text-3xl font-bold text-on-surface mb-6">Master Your Craft</h2>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span> Immersive distractions-free player
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span> Real-time progress visualization
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span> Blockchain-verified certifications
+                                </li>
+</ul>
+</div>
+<div class="relative rounded-2xl overflow-hidden bg-surface-container shadow-inner">
+<img alt="Student Dashboard" class="w-full h-64 object-cover transform transition-transform group-hover:scale-105 duration-700" data-alt="Modern minimalist user dashboard showing course progress cards, a clean sidebar, and a serene light blue and white interface design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA2gEDiriVxLmFijX2y18gYP1jHhC9ntjFYbsLtzcF_0P3TNg7U5N6d3Gg3nSXuJF41tHWFgTE5hfqf8hA7O0oe8EIcPy1L0tblpJHP1aqLY9q5wHsrZRd20QKkpaBkF-3sgQsUTnZ416s04KHWHgpzoAbzZEvg6OFo1CxkXV5sf0WVQauOVuyth8vlJrHvu-VzBuoJkyCXl-zeLEOpIjFzGboQwNDZGG7-wTQhTvUgYxzd_tY_CUEjBOr_baJClQRgWPKllTVSAg"/>
+</div>
+</div>
+<!-- For Instructors -->
+<div class="bg-surface-container-lowest rounded-3xl p-10 soft-shadow group overflow-hidden">
+<div class="mb-8">
+<span class="text-xs font-bold tracking-widest uppercase text-secondary mb-2 block">Creator Suite</span>
+<h2 class="text-3xl font-bold text-on-surface mb-6">Empower Your Teaching</h2>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">check_circle</span> Intuitive drag-and-drop course wizard
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">check_circle</span> Automated grading &amp; feedback center
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">check_circle</span> Granular cohort analytics &amp; insights
+                                </li>
+</ul>
+</div>
+<div class="relative rounded-2xl overflow-hidden bg-surface-container shadow-inner">
+<img alt="Instructor Dashboard" class="w-full h-64 object-cover transform transition-transform group-hover:scale-105 duration-700" data-alt="Complex but clean analytics dashboard with colorful line charts, student engagement heatmaps, and elegant administrative UI elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1M_3ZSiVsIv7ym4kUsSacnHD5R9wSMGLYQ-PFY11A5Rl1wQMfbrrRIFwJCLgeHTyLeSbkfX77aOIaXuSQ7Zd0d5wyKY6YpWLSSp2pIsq70m2W0lLV0wllOaEkL7oRh-PV05xp57uKfoHHFfYnzKFSRDA4OBVfr1GhvCMKX1v8B0rgiR8WYSd4lU_fkDcwvx-jWfHz0WWxBXpKvwoDyQ_6tfChkgb91xlovr4VEU6Ciu8gOvys8A7n0J4OVBtUbKL4hqjMEDZrZs"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Courses -->
+<section class="py-24 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-4">Curated Pathways</h2>
+<p class="text-on-surface-variant text-lg">Hand-picked premium content from world-class industry experts.</p>
+</div>
+<button class="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                        Explore Full Catalog <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Course 1 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden soft-shadow transition-transform hover:-translate-y-2 duration-300">
+<div class="h-48 relative">
+<img alt="Design Course" class="w-full h-full object-cover" data-alt="Close-up of a designer using a tablet with vibrant UI elements and typography in a sun-drenched creative studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZPdlo_z73UbgTkvxro7vo75oKBFaHaMRDSRpuHzEiM7KcofgwzU5Lo279y099P11bfmvozxFcl_3vImPRR0-WGZtQNizIqTWHQJ44IvLxwMEoMoGU28VtR0T2vUcUSz5PjZrZbP8-0S0YnwGd6XVydqFibKkIedcmKAq-AdCBlYTWhSPo0qnE_ioWHmmJ6tUx049jbppFvh4_WvZ7pHd1zBuiVaX1OlCbUCFimLG5Kx2MDsXIvT3a2pEYziWaIa-mvF3VJwlzKzE"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 bg-primary-container/10 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full">Design</span>
+<span class="text-on-surface-variant text-xs">• 12 Modules</span>
+</div>
+<h4 class="text-xl font-bold text-on-surface mb-3 leading-snug">Visual Harmony &amp; UI Systems</h4>
+<div class="flex items-center justify-between mt-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<span class="text-sm font-medium text-on-surface-variant">Elena Vance</span>
+</div>
+<span class="font-bold text-primary">$89</span>
+</div>
+</div>
+</div>
+<!-- Course 2 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden soft-shadow transition-transform hover:-translate-y-2 duration-300">
+<div class="h-48 relative">
+<img alt="AI Course" class="w-full h-full object-cover" data-alt="Conceptual visualization of glowing neural networks and artificial intelligence nodes on a deep violet background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqp-BZle7qiqvpBI86saDsxDDOVApCLvlvZilY6KV6MDZSlvvspJPRYgdtyBv-5iwGfqnubAgHI5MdKmKfXh0DMr4dZkg4UMqM-5MjzkORAxvQ4aeBip8CnUKUwSnrdoim91FDpCn11yi7vkc-SFeWn85kGtGRvcv7ZxS-dEcR8sKDmZUk6OneSVqQCsuKkwfuKPCfcPvD6Jg2p62d1mUn7qhfpG09Bzvzln_Hvog72LbF0nqHw43U0329FIPCwNiJEv5wKbJvX2E"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 bg-secondary-container/20 text-secondary text-[10px] font-bold uppercase tracking-widest rounded-full">Technology</span>
+<span class="text-on-surface-variant text-xs">• 8 Modules</span>
+</div>
+<h4 class="text-xl font-bold text-on-surface mb-3 leading-snug">Machine Learning Foundations</h4>
+<div class="flex items-center justify-between mt-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<span class="text-sm font-medium text-on-surface-variant">David K.</span>
+</div>
+<span class="font-bold text-primary">$120</span>
+</div>
+</div>
+</div>
+<!-- Course 3 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden soft-shadow transition-transform hover:-translate-y-2 duration-300">
+<div class="h-48 relative">
+<img alt="Leadership Course" class="w-full h-full object-cover" data-alt="Professional team meeting in a high-end corporate office with large windows and a collaborative atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2BWXCb7Rij6A2weDLcakufGRwhDiWzn2MsAdiHnNJ0OOIIzRbdvD0UmO-Djm3AAkHilJlQzdxi3EF21JyYwbDxk7_cg3Pzdo5IQkIEJ-PxeAU-3uxIsPwthqkspSRu6YJ4dTO2U2iKja7gQQSCdMkwV4gyL2V6tcosuzEKHFbgWr08vuSKdsJpFGdXEQjGsncfHiun8X7HkIvgE7kLEEJw7ARwItvXdxONRAUCTG_ijvV4LB_joQ09lxuyQd6pkJ81QVxw1rnw0w"/>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 bg-tertiary-container/20 text-tertiary text-[10px] font-bold uppercase tracking-widest rounded-full">Leadership</span>
+<span class="text-on-surface-variant text-xs">• 15 Modules</span>
+</div>
+<h4 class="text-xl font-bold text-on-surface mb-3 leading-snug">Empathetic Management in SaaS</h4>
+<div class="flex items-center justify-between mt-6 pt-6 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest"></div>
+<span class="text-sm font-medium text-on-surface-variant">Sarah Chen</span>
+</div>
+<span class="font-bold text-primary">$95</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust / Social Proof -->
+<section class="py-24 px-8 bg-surface">
+<div class="max-w-7xl mx-auto text-center">
+<p class="text-xs font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-12">Trusted by teams at the forefront of innovation</p>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-50 grayscale contrast-125">
+<span class="text-2xl font-black italic tracking-tighter">TECHFORGE</span>
+<span class="text-2xl font-serif font-bold italic">LUMINA</span>
+<span class="text-2xl font-mono font-bold">VORTEX</span>
+<span class="text-2xl font-sans font-extrabold tracking-widest">NEXUS</span>
+<span class="text-2xl font-serif tracking-tight">SYNERGY</span>
+</div>
+<div class="mt-24 max-w-3xl mx-auto">
+<div class="bg-surface-container-low p-12 rounded-[2rem] relative">
+<span class="material-symbols-outlined text-primary-fixed/20 text-8xl absolute top-6 left-6 leading-none">format_quote</span>
+<p class="text-2xl font-medium text-on-surface italic leading-relaxed relative z-10 mb-8">
+                            "KnowledgeFlow transformed our internal training from a chore into a daily ritual of focus. The environment is so serene it actually encourages deeper thinking."
+                        </p>
+<div class="flex flex-col items-center">
+<div class="w-14 h-14 rounded-full bg-slate-300 mb-4 overflow-hidden border-2 border-primary-container/20">
+<img alt="Testimonial" class="w-full h-full object-cover" data-alt="Headshot of a confident creative professional man smiling slightly, clean studio portrait background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgl1wEGPM8o3Nstg8y_rCuIdw5f6tU3F4-twhxRHN9Kf-AYDH7Ir5DD6SSNFmKAB9K-hJBq1sb5YxSKOO38XEQ2q5Kvj2DzzS_lxz6BnArFDeazOq_FX_mD05Emw2ebDmzgAhgTDBsZp_saiZMCXLFqgVxfnPczFGb_ttHMLcXmYAm3V3dgHxE3oMxepn1HfIMRLTF7uQfkrJaj6_gCUYC07hYOVqex9IFcupPg-abWDJDilm2-AXm2ixOP6ZUjlIFAjC2dSKWHKU"/>
+</div>
+<h5 class="font-bold text-on-surface">Marcus Thorne</h5>
+<p class="text-sm text-on-surface-variant">Director of People, TechForge</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 px-8">
+<div class="max-w-5xl mx-auto bg-on-background rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-20 blur-[100px]"></div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-6xl font-extrabold text-on-primary mb-8 tracking-tight">Ready to find your flow?</h2>
+<p class="text-on-primary/70 text-lg md:text-xl mb-12 max-w-xl mx-auto">Join 50,000+ students and instructors building the future of education on a foundation of serenity.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary-container text-on-primary-container px-12 py-5 rounded-2xl text-xl font-bold shadow-2xl hover:bg-white transition-all active:scale-95">Get Started Free</button>
+</div>
+<p class="mt-6 text-on-primary/50 text-sm">No credit card required. Cancel anytime.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-[#f1f4f9] dark:bg-slate-900 border-t border-surface-container-high/10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+<div class="flex flex-col gap-4">
+<span class="text-lg font-bold text-[#2d3339] dark:text-slate-100">KnowledgeFlow</span>
+<p class="font-['Inter'] text-sm leading-relaxed text-[#2d3339] dark:text-slate-400">© 2024 KnowledgeFlow LMS. The Digital Sanctuary for Learning.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] font-['Inter'] text-sm transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] font-['Inter'] text-sm transition-colors" href="#">Terms of Service</a>
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] font-['Inter'] text-sm transition-colors" href="#">Help Center</a>
+<a class="text-[#2d3339] dark:text-slate-400 hover:text-[#7c8cff] font-['Inter'] text-sm transition-colors" href="#">Contact Us</a>
+</div>
+<div class="flex flex-col md:items-end gap-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-[#7c8cff] cursor-pointer hover:opacity-70 transition-opacity">public</span>
+<span class="material-symbols-outlined text-[#7c8cff] cursor-pointer hover:opacity-70 transition-opacity">verified_user</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> SYSTEM STATUS: OPTIMAL
+                </div>
+</div>
+</div>
+</footer>
+</body></html>

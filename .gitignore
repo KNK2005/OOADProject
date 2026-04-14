@@ -1,0 +1,28 @@
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Java/Maven build output
+**/target/
+**/*.class
+
+# Frontend build/dependency output
+**/node_modules/
+**/build/
+**/.cache/
+
+# Local env files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Firebase service-account secrets (keep local only)
+**/firebase.json

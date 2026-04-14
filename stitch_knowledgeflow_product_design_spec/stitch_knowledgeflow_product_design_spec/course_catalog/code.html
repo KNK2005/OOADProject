@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Catalog - KnowledgeFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#f97386",
+                    "secondary-fixed": "#96f4dc",
+                    "tertiary-dim": "#5c4596",
+                    "surface": "#f8f9fd",
+                    "outline": "#757b82",
+                    "surface-bright": "#f8f9fd",
+                    "surface-container-low": "#f1f4f9",
+                    "on-primary-container": "#000a55",
+                    "inverse-primary": "#7c8cff",
+                    "error": "#a8364b",
+                    "on-error-container": "#6e0523",
+                    "secondary": "#006c5b",
+                    "surface-container-highest": "#dde3eb",
+                    "tertiary": "#6851a3",
+                    "primary": "#4353c3",
+                    "primary-fixed": "#7c8cff",
+                    "surface-container-high": "#e4e8ef",
+                    "on-secondary": "#e3fff5",
+                    "on-primary-fixed-variant": "#001071",
+                    "secondary-dim": "#005e4f",
+                    "on-primary": "#faf8ff",
+                    "on-secondary-fixed": "#00483c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#006857",
+                    "surface-dim": "#d5dae2",
+                    "on-background": "#2d3339",
+                    "tertiary-fixed-dim": "#b098f0",
+                    "outline-variant": "#adb2ba",
+                    "inverse-surface": "#0c0e11",
+                    "on-error": "#fff7f7",
+                    "on-primary-fixed": "#000000",
+                    "on-tertiary-fixed-variant": "#432b7c",
+                    "surface-tint": "#4353c3",
+                    "background": "#f8f9fd",
+                    "on-secondary-container": "#005d4e",
+                    "on-surface-variant": "#5a6066",
+                    "on-tertiary-fixed": "#22005b",
+                    "primary-dim": "#3647b7",
+                    "secondary-container": "#96f4dc",
+                    "on-surface": "#2d3339",
+                    "error-dim": "#6b0221",
+                    "primary-container": "#7c8cff",
+                    "on-tertiary": "#fdf7ff",
+                    "on-tertiary-container": "#3a2273",
+                    "tertiary-fixed": "#bea5fe",
+                    "inverse-on-surface": "#9b9da1",
+                    "tertiary-fixed": "#bea5fe",
+                    "tertiary-container": "#bea5fe",
+                    "surface-container": "#eaeef4",
+                    "primary-fixed-dim": "#6f7ff1",
+                    "secondary-fixed-dim": "#88e5ce",
+                    "surface-variant": "#dde3eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .soft-shadow {
+            box-shadow: 0 8px 30px rgba(60, 80, 120, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-[264px] h-screen sticky left-0 top-0 bg-[#f1f4f9] dark:bg-slate-900 overflow-y-auto flex flex-col py-6 gap-2 tonal-shift-no-lines hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-[#2d3339] dark:text-white leading-tight">KnowledgeFlow</h1>
+<p class="text-xs text-on-surface-variant opacity-70">The Digital Sanctuary</p>
+</div>
+</div>
+<nav class="flex-1">
+<div class="group cursor-pointer flex items-center py-3 px-6 opacity-70 text-[#2d3339] dark:text-slate-400 hover:bg-[#E9EDFF]/50 transition-all">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</div>
+<div class="group cursor-pointer flex items-center py-3 px-6 bg-[#E9EDFF] dark:bg-[#4353c3]/20 text-[#3E4DAA] dark:text-[#7c8cff] border-l-[3px] border-[#3E4DAA] dark:border-[#7c8cff]">
+<span class="material-symbols-outlined mr-4" data-icon="auto_stories">auto_stories</span>
+<span class="font-medium">Catalog</span>
+</div>
+<div class="group cursor-pointer flex items-center py-3 px-6 opacity-70 text-[#2d3339] dark:text-slate-400 hover:bg-[#E9EDFF]/50 transition-all">
+<span class="material-symbols-outlined mr-4" data-icon="school">school</span>
+<span class="font-medium">My Learning</span>
+</div>
+<div class="group cursor-pointer flex items-center py-3 px-6 opacity-70 text-[#2d3339] dark:text-slate-400 hover:bg-[#E9EDFF]/50 transition-all">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+<span class="font-medium">Instructors</span>
+</div>
+<div class="group cursor-pointer flex items-center py-3 px-6 opacity-70 text-[#2d3339] dark:text-slate-400 hover:bg-[#E9EDFF]/50 transition-all">
+<span class="material-symbols-outlined mr-4" data-icon="help_outline">help_outline</span>
+<span class="font-medium">Support</span>
+</div>
+<div class="group cursor-pointer flex items-center py-3 px-6 opacity-70 text-[#2d3339] dark:text-slate-400 hover:bg-[#E9EDFF]/50 transition-all">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-medium">Settings</span>
+</div>
+</nav>
+<div class="px-6 mt-auto">
+<div class="p-4 rounded-2xl bg-primary-container/30 border border-primary/10">
+<p class="text-sm font-semibold text-primary mb-2">Upgrade to Pro</p>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-3">Unlock premium paths &amp; group sessions.</p>
+<button class="w-full py-2 bg-primary text-on-primary rounded-lg text-sm font-medium hover:brightness-110 transition-all">Go Premium</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Top App Bar -->
+<header class="h-[72px] w-full sticky top-0 z-50 bg-[#f8f9fd] dark:bg-slate-950 flex items-center justify-between px-8 no-border">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full h-11 pl-12 pr-4 rounded-xl bg-surface-container-lowest border-none focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-outline-variant soft-shadow" placeholder="Search for courses, paths, or skills..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-8">
+<div class="hidden lg:flex items-center gap-2">
+<button class="p-2 rounded-xl text-[#2d3339] hover:bg-[#f1f4f9] transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 rounded-xl text-[#2d3339] hover:bg-[#f1f4f9] transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-outline-variant/15">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-[#f1f4f9] transition-colors group">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="close-up portrait of a professional man with a kind expression in a bright studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtLxcg8EmZtB3kwdblj7hGXBPeTenIDoljouqxOdwsvGeJ58v7bXajBojDe3eTqkQNeTGSFdGIXtWEv2e5W2En56DwROMldxRwNs2uVc64WPube89RquWwlO9Ivtjfpv_SnYO5ZtChb_JDqESIO4dY78BPjTv5rkqi8pnVo9teARZCRcafrE2WFCmyjbwIySWn1IfOaiYC77iwwJwivQFF4yg9bI0tGFvHip5GToGX-p708sinyjDmoeYyKruSlUqccIDmJeRd0IY"/>
+<div class="text-left hidden sm:block">
+<p class="text-xs font-bold text-on-surface">Alex Rivera</p>
+<p class="text-[10px] text-outline uppercase tracking-wider">Learner</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-xl text-sm font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all active:scale-95">
+                            Quick Add
+                        </button>
+</div>
+</div>
+</header>
+<!-- Catalog Content -->
+<section class="flex-1 p-8 overflow-y-auto">
+<div class="max-w-[1280px] mx-auto">
+<!-- Page Header & View Toggle -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-2">Explore Catalog</h2>
+<p class="text-on-surface-variant">Find the perfect path to elevate your expertise.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-1.5 rounded-2xl">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-lowest text-primary soft-shadow font-semibold text-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="grid_view">grid_view</span>
+                                Grid View
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl text-on-surface-variant hover:text-primary transition-colors font-medium text-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="view_list">view_list</span>
+                                List View
+                            </button>
+</div>
+</div>
+<!-- Filters & Sorting Bar -->
+<div class="flex flex-wrap items-center gap-4 mb-8">
+<div class="flex-1 flex flex-wrap items-center gap-3">
+<!-- Category Filter -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest text-sm font-medium text-on-surface border border-outline-variant/10 hover:border-primary/20 transition-all">
+<span>Category: All</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- Level Filter -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest text-sm font-medium text-on-surface border border-outline-variant/10 hover:border-primary/20 transition-all">
+<span>Level: Intermediate</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- Duration Filter -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest text-sm font-medium text-on-surface border border-outline-variant/10 hover:border-primary/20 transition-all">
+<span>Duration</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- Rating Filter -->
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-lowest text-sm font-medium text-on-surface border border-outline-variant/10 hover:border-primary/20 transition-all">
+<span>Rating: 4.5+</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-outline uppercase tracking-widest">Sort By</span>
+<div class="relative group">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container/10 text-primary text-sm font-bold border border-primary/10">
+<span>Popularity</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="swap_vert">swap_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Course Grid (Asymmetric Bento-inspired layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<!-- Course Card 1 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[24px] overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="vibrant abstract digital art with flowing geometric shapes in shades of blue and purple and soft ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKrur4l9m5EK_iMOUZZS6xBdOLpgcE_73GNFf5i7HX6g5guEXw5vUtisjj1RyxArWR2oZWh0e2np9cD9JNcCtXdnmDMReMySKqu6I9SGq2qwzvMoWuz7TH_dhmRAZ-orjUY4eA-132NLOXdtipXSA8seNFHYngoIVAmDq5a8LUFJ4krmkRykJzoYjeI2zQnxkEc7m6r0FYcH9I6bAJ5iB3JxJlctQxNSUSKKxv0dt9pVptFQlsM5ymR-cs0t6hIHq2mCoAxC1jQ58"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-primary text-[10px] font-bold uppercase tracking-wider shadow-sm">Design</span>
+</div>
+<div class="absolute top-4 right-4">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex items-center gap-1.5 mb-3">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold text-on-surface">4.9</span>
+<span class="text-xs text-outline">(1.2k learners)</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Advanced UI Systems: Component Logic</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">Master the art of building scalable, professional design systems in modern web environments.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/10 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full border border-surface-container" data-alt="professional woman in creative studio environment with soft natural lighting and warm atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe6yvZIn-datWgnzSeD95VLhjvax8r8WANC-khRuYB2NjaM6-8_SU43ggK_FLweSHyaFpO1sBgMU6ITpelq4VbIf0bNblhf6H1i25yGgp0R2MfsW-SkOxoOLC4nBKCHvgf0o-qOKDb1O5ev_sKT0oKF5jXH25_dkVcTOlc3PG_v2E-fslBHRQTpyyBYobI6NeTNX9_FzwTCRaEM4jKGutZstdUzYCTX4sEwKLUO203VS7yOo3bNc63mAA5d2b-0ahiDyeFxj2J8_Y"/>
+<span class="text-xs font-medium text-on-surface-variant">Elena Vance</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium">12h 45m</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="px-3 py-1.5 rounded-xl bg-secondary-container text-on-secondary-container font-bold text-sm">
+                                            $84.99
+                                        </div>
+<button class="flex-1 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
+                                            View Course
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[24px] overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="minimalist desktop workspace with high-end laptop showing clean code and a cup of coffee in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjRcHQvb5ymQUsceBr1QMQVpG2iPZyeCl_EqjIzI4lsBXH1ZslCnf7dbcyxDH4P2Is_792tvmkUQIK7kz41ANxPV0rhfiUW2BDkdZQRH25a-Dd7oNTmOp0uQgQpX641IQjzd1WgQ1euR9iIel7_fR8IbUe7ItZQX1XDJqUxFSbJCGI374Mh2PGtQJ__27M48nYJFN4H4NdMMHFFyth7U1rgW_3tNW9_znL-L34LosU8FjCGTTKeGcP-2WmiWfkY6vTn2UuBgMXcy8"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-tertiary text-[10px] font-bold uppercase tracking-wider shadow-sm">Development</span>
+</div>
+<div class="absolute top-4 right-4">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex items-center gap-1.5 mb-3">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold text-on-surface">4.8</span>
+<span class="text-xs text-outline">(2.4k learners)</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Backend Architecture &amp; Cloud Scaling</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">Deep dive into microservices, AWS deployment, and database optimization strategies.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/10 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full border border-surface-container" data-alt="portrait of a confident professional man in a tech office environment with soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmyEbH-YDomH9TOHbvBwwh_dUaOk3rArY47-YJxSDFyiLOYPOzZK82vcqJBbxNFKL3wu_QMq2evMS1GjD_bU29gIn1Fib-zQ6IO11IEGKlStYcjIYZ0YGVWzOYKi8YPV_FQVL7_EzIfLzd0B4pnti86kNafycOL4pboTtNpvtFIT2D-Jmy0uY8HhDweuaHaCCNb1cPKUEJdd46lzgI-EzeBGyqhRDBXeIpQozO4UxQPmtpBKDZz5bBDyOkke8_L7VtrnJqeQXaaIg"/>
+<span class="text-xs font-medium text-on-surface-variant">Marcus Thorne</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium">22h 10m</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="px-3 py-1.5 rounded-xl bg-secondary-container text-on-secondary-container font-bold text-sm">
+                                            $129.00
+                                        </div>
+<button class="flex-1 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
+                                            View Course
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 3 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[24px] overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="conceptual data visualization on a sleek screen with glowing lines and points in a dark professional setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxHhXlp7_Otjr9M-YKZ4Vz000wYUeL65fRhEQerPFDlBPargKEk2fI-TyE7eyYX-LtKZAK2eJJp4rDKEUs4xpsirPy0UUtx9hFAXBWZxf2-L6NQzQ39B_W6sKW9BzVRvc_Hn46bZ8WX1H1F0wq5Pf3UYxXzc36VWczTMwtVCt-GgBfTP7x8xbBq4i11AoUjQxe6OUcnPqpBYHEh4abkh4vBpUJEa4TL8m794Yz3R-CK8z0S1I50j02rDXFbzZzNLdDqK_F-bv1Vc4"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-secondary text-[10px] font-bold uppercase tracking-wider shadow-sm">Business</span>
+</div>
+<div class="absolute top-4 right-4">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex items-center gap-1.5 mb-3">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold text-on-surface">4.7</span>
+<span class="text-xs text-outline">(890 learners)</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Data-Driven Marketing Strategy</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">Leverage analytics to drive growth and optimize customer acquisition funnels.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/10 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full border border-surface-container" data-alt="professional woman smiling warmly in a bright corporate office with natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcjBto5JCTvrHBPGqBRTWGncNOypBzUd0YlP0zThNBnrbriB_EIaCr1PnzvCVLV8gW_cGmNjbrdOvBgmusS1KYiFEz0x5GFD2C27p2ozWIK8pCpbwjP4_4yjrceUHYU63mrdKgiI1W1twZkoXqpOXjDlT7MuIT5aqrqO98KWmVqXeFQvNEW3zt1pKOb50rscS9l67ef2IJGkoK3Ghj1lR7mg1RCYzpajV-bSFnKkLUZufrR8F1e7foLUNd4OOIU05Zi5ZTIxpqEEI"/>
+<span class="text-xs font-medium text-on-surface-variant">Sarah Chen</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium">8h 20m</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="px-3 py-1.5 rounded-xl bg-[#E9EDFF] text-primary font-bold text-sm">
+                                            Free
+                                        </div>
+<button class="flex-1 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
+                                            Enroll Now
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 4 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[24px] overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="ultra-modern technology concept with glowing circuits and fiber optics in a sleek futuristic blue setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPmSlW2qyjE3e_Ir13kcDj27jMq94-F630ZS0gp87mTXWJXA8LVG80QWdrpVb3kE1Ky02RU3mMqrlz7S8loxOkCB5waoB_99_Kldrc8fVoTLx2pSI1qklGxBzfY88rc9ORAloYbdsXrvr1kDext1i-qB0i5sM7mWjiUM46HK44hSSoEO41adkZwavPSo_H3Vwu3Z1Dd4dAw7uaFDbAyctcHLQWh_SoTU4sgsoNg8IcV4Wz2S_WJzpY1PnN-svh24T3gDpv6cQvg0c"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-error text-[10px] font-bold uppercase tracking-wider shadow-sm">Security</span>
+</div>
+<div class="absolute top-4 right-4">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex items-center gap-1.5 mb-3">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold text-on-surface">5.0</span>
+<span class="text-xs text-outline">(450 learners)</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">Ethical Hacking: Network Defense</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">Learn the latest penetration testing methodologies to secure enterprise networks.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/10 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full border border-surface-container" data-alt="professional man in tech environment looking thoughtful with soft focused library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiaues8sK0jnXLajFjbS8pBpN7PKvLAZvcigGCmiyyfNGAXIRPIbJjlM1vOm6XW8-UMOw0fSXuNuDEq-9LeRCnEJVOIzZrLpVwxMbCWlMSZiuP_LoXaPoFB9HeQIFjzEe6g2GHW8BIk8mg3XGwudBE87uzxtxQHT76_d7caAQXwtZchp_OyceMmvnosu81oWBskk_D-NfSOmpzjOlBa4eTPx5vnyGTZ8Y7lOcZ6ug1oJVxB11-CO1s7gSBVzixl32pjZsBrgrFj9s"/>
+<span class="text-xs font-medium text-on-surface-variant">David K.</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium">34h 00m</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="px-3 py-1.5 rounded-xl bg-secondary-container text-on-secondary-container font-bold text-sm">
+                                            $159.99
+                                        </div>
+<button class="flex-1 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
+                                            View Course
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 5 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-[24px] overflow-hidden soft-shadow hover:-translate-y-1 transition-all duration-300">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="overhead view of a collaborative design session with colorful sticky notes and digital devices in a sunlit creative loft" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACl4N8QWu--hyFFDG0l_by4OHUaROIvQDfuvCx3tYqBJr7GEO-86rQdXrdW5XpSduoAEcXNy9efg31psnDip2NNYNFqXG14sIe0JbuKPiyLAxr9dGAOo87DFe6kYdlcSwxqm400i10Ksa3RUpsZyQB3aOuOm0QWyDaDcymovb_9SuBx1tzAGRTgO2CYH92zQPbuc9_slnRH-g2fMJjkjtb9pUO3D6BDD8lexVHH-kk8C9CX0WuBFgeTeiR7u44FldZhtGv_pyUrC0"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-primary text-[10px] font-bold uppercase tracking-wider shadow-sm">Design</span>
+</div>
+<div class="absolute top-4 right-4">
+<button class="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/40 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex items-center gap-1.5 mb-3">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold text-on-surface">4.6</span>
+<span class="text-xs text-outline">(1.1k learners)</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight mb-2 group-hover:text-primary transition-colors">UX Research: User Psychology</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2 mb-4">Understand the mental models and behavior patterns that drive user engagement.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant/10 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<img class="w-6 h-6 rounded-full border border-surface-container" data-alt="creative woman looking directly at camera with a slight smile in a workspace with soft artistic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1EO2LzfhLrJCokJDQGE0gSUXF6DM4TiQ405Uedgu1qrO_BKothRpfs2_JG3DrLiDt8VKOF5ogQiY0Org2nNqgY9KnkxovN1tCzqzLNJByJI4gVytH7TP01DkXNzqPosD3IBmXHWQmSOvfbE-nCU-4pd_R2GX66CTjWofUakNn2xLQkLr3_3wH__Qs5xHO1-bkfRv48tngeukvNGo6wH717R8BFLiDLrGlpnk_02xO2lxgO0Ff2CqUjuqg8m6FGLioI0K7JoJ1fm4"/>
+<span class="text-xs font-medium text-on-surface-variant">Maya Wu</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium">10h 15m</span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4">
+<div class="px-3 py-1.5 rounded-xl bg-secondary-container text-on-secondary-container font-bold text-sm">
+                                            $49.99
+                                        </div>
+<button class="flex-1 py-2.5 rounded-xl bg-primary text-on-primary font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all">
+                                            View Course
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>
